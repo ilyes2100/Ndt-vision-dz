@@ -22,6 +22,7 @@ Standalone CND/NDT field workspace for piping, welding and quality-control inspe
 - Text messages with realtime refresh.
 - Attachments: PDF, DOC/DOCX, XLS/XLSX, JPG/JPEG, PNG and WebP; client limit 10 MB.
 - Private Supabase Storage bucket with row-level security. Files are stored in a conversation folder and only conversation members should access them.
+- Personal "Mes fichiers envoyés" list for files the signed-in member has shared in chats.
 - The Supabase project uses a publishable key in the browser. Never add a service-role or secret key to frontend files.
 
 ## Current setup
