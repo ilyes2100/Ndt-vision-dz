@@ -1,0 +1,10 @@
+{
+  "name": "NDT VISION DZ",
+  "short_name": "NDT VISION",
+  "description": "Espace professionnel CND, tuyauterie et soudage",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1422",
+  "theme_color": "#0b1422",
+  "icons": []
+}
