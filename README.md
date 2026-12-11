@@ -1,33 +1,47 @@
 # NDT VISION DZ
 
-A standalone CND/NDT field workspace built independently for piping, welding and quality-control inspection. It is not based on LOUNA or the previous application.
+Standalone CND/NDT field workspace for piping, welding and quality-control inspection. Built independently from LOUNA.
 
-## Scope and current modules
-
-- Dashboard for local inspection activity.
-- Weld register with weld ID, line number, isometric reference, welder ID, diameter, date, material and status.
-- NDT inspection log for VT, PT, MT, UT and RT, with procedure/report references, inspector, documented result and observations.
+## Included CND tools
+- Weld register: weld ID, line, ISO reference, welder, diameter, date, material and status.
+- Inspection log for VT, PT, MT, UT and RT.
 - Inspection report drafting and browser print-to-PDF.
-- Document register for procedures, WPQ, isometrics, P&IDs, codes/standards and other references.
-- Local guided CND helper. It is rule-based, not a connected AI model and does not validate acceptance.
-- Equipment register with method, model, serial number, status and calibration/verification due date.
-- General preparation checklists for VT/PT/MT/UT/RT.
-- Piping thickness/corrosion calculation: estimated corrosion rate = (initial thickness - current thickness) / elapsed years; indicative remaining life = (current thickness - entered minimum thickness) / corrosion rate.
-- Inspector and welder profile register for recording qualification/certificate references, level and expiry date.
-- CND mini glossary with French, English and Arabic terminology.
-- Interface language switch: French, English and Arabic; Arabic uses right-to-left layout.
-- JSON backup export/import for local records.
-- Responsive browser interface and basic offline caching.
+- Document reference register.
+- Local guided CND helper (rule-based, not a connected AI model).
+- Equipment register and VT/PT/MT/UT/RT preparation checklists.
+- Indicative thickness/corrosion calculator.
+- Inspector/welder qualification reference register.
+- French, English and Arabic terminology glossary.
+- Local JSON export/import for records stored on the current device.
 
-## Important technical and safety limits
+## Private accounts and messaging
+- Supabase Auth email/password sign-in.
+- Invitation-only registration, backed by a database trigger and hashed invitation codes.
+- Private profiles and friend requests by exact username; requests must be accepted.
+- One private conversation per accepted friend pair.
+- Text messages with realtime refresh.
+- Attachments: PDF, DOC/DOCX, XLS/XLSX, JPG/JPEG, PNG and WebP; client limit 10 MB.
+- Private Supabase Storage bucket with row-level security. Files are stored in a conversation folder and only conversation members should access them.
+- The Supabase project uses a publishable key in the browser. Never add a service-role or secret key to frontend files.
 
-- Data is stored in the browser on the current device. It is not automatically synchronized between phone and PC. Export backups regularly.
-- The document register stores references and notes; it does not yet upload, OCR or interpret the source PDFs/images.
-- The local assistant is not an AI model and cannot verify codes, standards, revisions or acceptance criteria.
-- Corrosion calculations are indicative only. Confirm measurement history, units, assumptions, minimum required thickness, applicable code edition and project rules with the responsible engineer/inspector. This is not an API 570 assessment or remaining-life certification.
-- Qualification records are a register only; the app does not certify personnel or validate credentials.
-- Never invent acceptance criteria or make accept/reject decisions from a checklist. Use approved procedures and verified applicable criteria. The qualified inspector remains responsible.
+## Current setup
+- Supabase project: `ndt-vision-dz` (EU West).
+- Supabase URL: `https://uxtqawreagwdfdkeztbi.supabase.co`.
+- Private storage bucket: `ndt-private-files`.
+- The initial invitation code is provided separately to the project owner; do not publish it in this repository.
+- Email confirmation and Auth redirect URLs must be configured in the Supabase dashboard for the final deployed HTTPS URL.
+- The app must be served over HTTPS (e.g. GitHub Pages) for installation/service-worker support.
 
-## Run
+## Important: not yet production-ready
+- Google Drive OAuth is NOT configured. Attachments currently use the app's private Supabase Storage bucket, not each member's personal Google Drive.
+- No deployed/verified live app URL has been established yet. Enable GitHub Pages and configure the exact URL in Supabase Auth before real user onboarding.
+- The invitation code currently has a limited use count and expiry; the project owner should rotate/revoke it before broad distribution.
+- The UI and data workflows have not yet been end-to-end tested with two real user accounts on separate devices. Do not treat this as a fully verified release.
+- Local CND registers remain on the current device; JSON backup/export is available. They are not yet synced to the signed-in account.
+- Existing report/document records do not automatically upload source documents or perform OCR.
+- The guided CND helper is not AI and does not verify codes, editions, acceptance criteria or qualifications.
+- Corrosion calculations are indicative only, not an API 570 assessment or remaining-life certification.
+- The app must not invent acceptance criteria or make accept/reject decisions. The qualified inspector remains responsible.
 
-Open `index.html` in a modern browser. For install/offline behavior, serve the repository over HTTPS (for example, after enabling GitHub Pages).
+## Run locally
+Open `index.html` through a local HTTPS/static server. The account and messaging module needs an internet connection to reach Supabase and the Supabase JS client CDN.
