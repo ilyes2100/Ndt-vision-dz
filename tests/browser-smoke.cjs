@@ -46,6 +46,28 @@ const fs = require('node:fs');
     await page.setViewportSize({ width: 1366, height: 768 });
     const openNav = async (name) => page.evaluate((id) => { const target=document.getElementById('page-'+id); if (!target) throw new Error('Missing page: '+id); document.querySelectorAll('.page').forEach(el=>el.classList.toggle('hidden',el!==target)); }, name);
 
+    // Exercise the real dashboard service routing and persistent return control.
+    await page.locator('[data-service="control"]').click();
+    assert.equal(await page.locator('#page-inspections').isVisible(), true);
+    await page.locator('#ndtHomeBack').click();
+    assert.equal(await page.locator('#page-home').isVisible(), true);
+    await page.locator('[data-service="production"]').click();
+    assert.equal(await page.locator('#page-welds').isVisible(), true);
+    await page.locator('#ndtHomeBack').click();
+    await page.locator('[data-service="pid"]').click();
+    assert.equal(await page.locator('#page-vault').isVisible(), true);
+    assert.equal(await page.locator('#page-vault [name="type"]').selectedIndex(), 2);
+    await page.locator('#ndtHomeBack').click();
+    await page.locator('[data-service="iso"]').click();
+    assert.equal(await page.locator('#page-vault [name="type"]').selectedIndex(), 1);
+    await page.locator('#ndtHomeBack').click();
+    await page.locator('[data-service="reports"]').click();
+    assert.equal(await page.locator('#page-reports').isVisible(), true);
+    await page.locator('#ndtHomeBack').click();
+    await page.locator('[data-service="standards"]').click();
+    assert.equal(await page.locator('#page-standards').isVisible(), true);
+    await page.locator('#ndtHomeBack').click();
+
     // Core records: create a weld and verify dashboard count.
     await openNav('welds');
     await page.locator('#weldForm [name="id"]').fill('WELD-SMOKE-01');
