@@ -150,6 +150,8 @@ const fs = require('node:fs');
     });
     await page.locator('#vaultForm button.btn.primary').click();
     await page.waitForFunction(() => document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
+    await openNav('home');
+    await page.locator('[data-service="iso"]').click();
     await page.locator('#ndtHomeBack').click();
     await page.waitForFunction(() => document.querySelector('#sDoc')?.textContent === '1', { timeout: 5000 });
     assert.equal(await page.locator('#sDoc').innerText(), '1');
