@@ -45,7 +45,7 @@ const assert = require('node:assert/strict');
     await page.locator('button[data-page="equipment"]').click();
     await page.locator('#ndtEqForm [name="id"]').fill('SMOKE-UT-01');
     await page.locator('#ndtEqForm [name="serial"]').fill('SERIAL-01');
-    await page.locator('#ndtEqForm button[type=submit]').click();
+    await page.locator('#ndtEqForm button.btn.primary').click();
     await page.waitForFunction(() => document.querySelector('#ndtEqRows')?.innerText.includes('SMOKE-UT-01'));
 
     // Technical calculation module.
@@ -53,7 +53,7 @@ const assert = require('node:assert/strict');
     for (const [name, value] of Object.entries({ t0: '10', t1: '8', tmin: '5', years: '2' })) {
       await page.locator('#ndtCorrosion [name="' + name + '"]').fill(value);
     }
-    await page.locator('#ndtCorrosion button[type=submit]').click();
+    await page.locator('#ndtCorrosion button.btn.primary').click();
     assert.ok((await page.locator('#ndtCalcResult').innerText()).includes('1.000'));
 
     // Local document vault: upload, index, search, delete.
