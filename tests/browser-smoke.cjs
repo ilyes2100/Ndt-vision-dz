@@ -33,8 +33,8 @@ const assert = require('node:assert/strict');
     await page.locator('#weldForm [name="id"]').fill('WELD-SMOKE-01');
     await page.locator('#weldForm [name="line"]').fill('8-P-1201');
     await page.locator('#weldForm button.btn.primary').click();
-    await page.waitForTimeout(100);
-    assert.equal(await page.locator('#sWeld').innerText(), '1');
+    await page.waitForFunction(() => { try { return (JSON.parse(localStorage.getItem('ndtvisiondz_v1') || '{}').welds || []).some(x => x.id === 'WELD-SMOKE-01'); } catch { return false; } });
+    assert.ok((await page.locator('#weldRows').innerText()).includes('WELD-SMOKE-01'));
 
     // Knowledge catalogue search.
     await openNav('knowledge');
