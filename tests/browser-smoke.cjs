@@ -71,7 +71,9 @@ const assert = require('node:assert/strict');
     await page.locator('#vaultSearch').fill('ISO-SMOKE-01');
     assert.ok((await page.locator('#vaultRows').innerText()).includes('smoke-test.pdf'));
     await page.locator('#vaultRows [data-del]').click();
-    await page.waitForFunction(() => !document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
+    await page.waitForTimeout(500);
+    console.log('VAULT_DELETE_DIAGNOSTIC', JSON.stringify({ dialogs, errors, rows: await page.locator('#vaultRows').innerText() }));
+    await page.waitForFunction(() => !document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'), { timeout: 5000 });
 
     // Arabic UI direction and language event.
     await page.locator('#langBtn').click();
