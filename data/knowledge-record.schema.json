@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NDT VISION DZ Knowledge Record",
+  "type": "object",
+  "required": [
+    "id",
+    "domain_id",
+    "content_type",
+    "status",
+    "title",
+    "languages",
+    "source_refs",
+    "review"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]+$"
+    },
+    "domain_id": {
+      "type": "string"
+    },
+    "content_type": {
+      "enum": [
+        "learning_note",
+        "field_guide",
+        "glossary",
+        "checklist",
+        "calculation_note",
+        "reference_summary",
+        "document_metadata"
+      ]
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "draft",
+        "source_checked",
+        "reviewed",
+        "published",
+        "withdrawn"
+      ]
+    },
+    "title": {
+      "type": "object",
+      "properties": {
+        "ar": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        },
+        "fr": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "ar": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        },
+        "fr": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "ar",
+          "en",
+          "fr"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "methods": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "VT",
+          "PT",
+          "MT",
+          "UT",
+          "RT",
+          "ET",
+          "LT",
+          "GENERAL"
+        ]
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "body": {
+      "type": "object",
+      "properties": {
+        "ar": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        },
+        "fr": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "organization",
+          "document_id",
+          "edition_or_revision",
+          "source_type"
+        ],
+        "properties": {
+          "organization": {
+            "type": "string"
+          },
+          "document_id": {
+            "type": "string"
+          },
+          "edition_or_revision": {
+            "type": "string"
+          },
+          "clause_or_page": {
+            "type": "string"
+          },
+          "publication_date": {
+            "type": "string"
+          },
+          "source_type": {
+            "enum": [
+              "official_public",
+              "licensed",
+              "user_owned",
+              "manufacturer",
+              "regulator",
+              "project_procedure",
+              "original_explanation"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "access_note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_reviewed",
+            "source_checked",
+            "technically_reviewed"
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "version": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supersedes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
