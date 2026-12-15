@@ -28,6 +28,22 @@ const fs = require('node:fs');
     for (const service of ['control','production','pid','iso','reports','standards']) {
       await page.locator('[data-service="' + service + '"]').waitFor({ state: 'visible' });
     }
+
+    // Responsive dashboard layout at common desktop and phone widths.
+    for (const width of [1920, 1366, 1280, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      const layout = await page.evaluate(() => ({
+        viewport: window.innerWidth,
+        document: document.documentElement.scrollWidth,
+        cards: [...document.querySelectorAll('.service-card')].every(el => {
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && r.left >= -1 && r.right <= window.innerWidth + 1;
+        })
+      }));
+      assert.ok(layout.document <= layout.viewport + 1, 'Dashboard horizontal overflow at ' + width + 'px: ' + JSON.stringify(layout));
+      assert.ok(layout.cards, 'Service card clipped at ' + width + 'px');
+    }
+    await page.setViewportSize({ width: 1366, height: 768 });
     const openNav = async (name) => page.evaluate((id) => { const target=document.getElementById('page-'+id); if (!target) throw new Error('Missing page: '+id); document.querySelectorAll('.page').forEach(el=>el.classList.toggle('hidden',el!==target)); }, name);
 
     // Core records: create a weld and verify dashboard count.
