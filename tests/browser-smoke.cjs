@@ -22,14 +22,10 @@ const assert = require('node:assert/strict');
     await page.locator('#page-home').waitFor({ state: 'visible' });
 
     // Core records: create a weld and verify dashboard count.
-    await page.locator('#weldForm input').first().fill('WELD-SMOKE-01');
-    const weldInputs = page.locator('#weldForm input');
-    const weldCount = await weldInputs.count();
-    for (let i = 1; i < weldCount; i++) {
-      const el = weldInputs.nth(i);
-      if (await el.isVisible() && await el.inputValue() === '') await el.fill('SMOKE');
-    }
-    await page.locator('#weldForm button[type=submit], #weldForm button').last().click();
+    await page.locator('button[data-page="welds"]').click();
+    await page.locator('#weldForm [name="id"]').fill('WELD-SMOKE-01');
+    await page.locator('#weldForm [name="line"]').fill('8-P-1201');
+    await page.locator('#weldForm button.btn.primary').click();
     await page.waitForTimeout(100);
     assert.equal(await page.locator('#sWeld').innerText(), '1');
 
@@ -81,6 +77,13 @@ const assert = require('node:assert/strict');
     await page.locator('#langBtn').click();
     assert.equal(await page.locator('html').getAttribute('lang'), 'ar');
     assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
+
+    // Verify that the installed service worker serves the app after network loss.
+    await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller, { timeout: 15000 });
+    await page.context().setOffline(true);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#page-home').waitFor({ state: 'visible' });
+    assert.ok((await page.locator('h1').innerText()).includes('NDT VISION DZ'));
 
     assert.deepEqual(errors, [], 'Browser runtime errors: ' + errors.join(' | '));
     console.log('BROWSER SMOKE TESTS PASSED');
