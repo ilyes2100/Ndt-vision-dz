@@ -1,0 +1,49 @@
+name: Validate NDT VISION DZ
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check auth.js
+        run: node --check auth.js
+      - name: Check cnd-tools.js
+        run: node --check cnd-tools.js
+      - name: Check document-vault.js
+        run: node --check document-vault.js
+      - name: Check knowledge-engine.js
+        run: node --check knowledge-engine.js
+      - name: Check standards-library.js
+        run: node --check standards-library.js
+      - name: Check sw.js
+        run: node --check sw.js
+      - name: Check JSON and web manifest
+        run: |
+          node -e "const fs=require('fs'); for (const f of ['data/knowledge-catalog.json','data/api-asme-index.json','manifest.webmanifest']) { JSON.parse(fs.readFileSync(f,'utf8')); console.log('Valid JSON:',f); }"
+      - name: Verify offline cache assets
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const sw = fs.readFileSync('sw.js', 'utf8');
+          const match = sw.match(/const ASSETS\s*=\s*\[([\s\S]*?)\]/);
+          if (!match) throw new Error('ASSETS list not found in sw.js');
+          const assets = [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map(x => x[1]);
+          const missing = assets.filter(x => !fs.existsSync(x.replace(/^\.\//, '') || '.'));
+          if (missing.length) throw new Error('Missing offline assets: ' + missing.join(', '));
+          console.log('Offline cache assets verified:', assets.length);
+          NODE
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Run browser smoke tests
+        run: node tests/browser-smoke.cjs

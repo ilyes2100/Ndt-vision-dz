@@ -1,0 +1,298 @@
+{
+  "schema_version": "1.0.0",
+  "product": "NDT VISION DZ",
+  "delivery": "hybrid-offline-first",
+  "ai": false,
+  "languages": [
+    "ar",
+    "en",
+    "fr"
+  ],
+  "content_statuses": [
+    "planned",
+    "draft",
+    "source_checked",
+    "reviewed",
+    "published",
+    "withdrawn"
+  ],
+  "domains": [
+    {
+      "id": "fundamentals",
+      "label": {
+        "en": "NDT Fundamentals",
+        "fr": "Fondamentaux CND",
+        "ar": "أساسيات الفحص غير الإتلافي"
+      },
+      "topics": [
+        "principles",
+        "terminology",
+        "discontinuities",
+        "materials_science",
+        "safety"
+      ]
+    },
+    {
+      "id": "vt",
+      "label": {
+        "en": "Visual Testing",
+        "fr": "Examen visuel",
+        "ar": "الفحص البصري"
+      },
+      "topics": [
+        "surface_condition",
+        "lighting",
+        "gauges",
+        "visual_indications",
+        "documentation"
+      ]
+    },
+    {
+      "id": "pt",
+      "label": {
+        "en": "Liquid Penetrant Testing",
+        "fr": "Ressuage",
+        "ar": "الفحص بالسوائل المتغلغلة"
+      },
+      "topics": [
+        "materials_and_products",
+        "surface_preparation",
+        "process_steps",
+        "viewing_conditions",
+        "indication_recording"
+      ]
+    },
+    {
+      "id": "mt",
+      "label": {
+        "en": "Magnetic Particle Testing",
+        "fr": "Magnétoscopie",
+        "ar": "الفحص بالجسيمات المغناطيسية"
+      },
+      "topics": [
+        "magnetization",
+        "field_direction",
+        "equipment",
+        "particles",
+        "indication_recording"
+      ]
+    },
+    {
+      "id": "ut",
+      "label": {
+        "en": "Ultrasonic Testing",
+        "fr": "Ultrasons",
+        "ar": "الفحص بالموجات فوق الصوتية"
+      },
+      "topics": [
+        "wave_basics",
+        "probes",
+        "calibration_blocks",
+        "calibration_checks",
+        "scanning",
+        "data_recording"
+      ]
+    },
+    {
+      "id": "rt",
+      "label": {
+        "en": "Radiographic Testing",
+        "fr": "Radiographie",
+        "ar": "الفحص الإشعاعي"
+      },
+      "topics": [
+        "radiation_safety",
+        "technique",
+        "image_quality",
+        "indicators",
+        "interpretation_records"
+      ]
+    },
+    {
+      "id": "et",
+      "label": {
+        "en": "Electromagnetic Testing",
+        "fr": "Contrôles électromagnétiques",
+        "ar": "الفحوصات الكهرومغناطيسية"
+      },
+      "topics": [
+        "eddy_current",
+        "equipment",
+        "probes",
+        "calibration",
+        "applications"
+      ]
+    },
+    {
+      "id": "lt",
+      "label": {
+        "en": "Leak Testing",
+        "fr": "Contrôle d'étanchéité",
+        "ar": "اختبار التسرب"
+      },
+      "topics": [
+        "pressure_decay",
+        "bubble_methods",
+        "tracer_gas",
+        "vacuum_box",
+        "safety"
+      ]
+    },
+    {
+      "id": "welding",
+      "label": {
+        "en": "Welding",
+        "fr": "Soudage",
+        "ar": "اللحام"
+      },
+      "topics": [
+        "processes",
+        "joint_types",
+        "weld_symbols",
+        "wps",
+        "pqr",
+        "welder_qualification",
+        "repair"
+      ]
+    },
+    {
+      "id": "piping",
+      "label": {
+        "en": "Piping",
+        "fr": "Tuyauterie",
+        "ar": "الأنابيب"
+      },
+      "topics": [
+        "pipe_dimensions",
+        "schedules",
+        "fittings",
+        "flanges",
+        "valves",
+        "materials",
+        "line_classes",
+        "isometrics"
+      ]
+    },
+    {
+      "id": "pid",
+      "label": {
+        "en": "P&ID and Drawings",
+        "fr": "P&ID et plans",
+        "ar": "مخططات PID والرسومات"
+      },
+      "topics": [
+        "pid_symbols",
+        "line_identification",
+        "iso_reading",
+        "weld_maps",
+        "manual_annotations"
+      ]
+    },
+    {
+      "id": "corrosion",
+      "label": {
+        "en": "Corrosion and Integrity",
+        "fr": "Corrosion et intégrité",
+        "ar": "التآكل وسلامة المعدات"
+      },
+      "topics": [
+        "damage_mechanisms",
+        "thickness_monitoring",
+        "corrosion_rate",
+        "inspection_intervals",
+        "fitness_for_service_references"
+      ]
+    },
+    {
+      "id": "codes",
+      "label": {
+        "en": "Codes and Standards Register",
+        "fr": "Registre des codes et normes",
+        "ar": "سجل الأكواد والمعايير"
+      },
+      "families": [
+        "ASME",
+        "API",
+        "ASTM",
+        "ISO",
+        "AWS",
+        "EN",
+        "Project Specifications"
+      ],
+      "topics": [
+        "bibliographic_records",
+        "edition_tracking",
+        "clause_index",
+        "licensed_document_links"
+      ]
+    },
+    {
+      "id": "equipment",
+      "label": {
+        "en": "Equipment and Calibration",
+        "fr": "Équipements et étalonnage",
+        "ar": "الأجهزة والمعايرة"
+      },
+      "topics": [
+        "equipment_register",
+        "calibration_due_dates",
+        "consumables",
+        "maintenance",
+        "verification_records"
+      ]
+    },
+    {
+      "id": "reports",
+      "label": {
+        "en": "Reports and Quality Records",
+        "fr": "Rapports et dossiers qualité",
+        "ar": "التقارير وسجلات الجودة"
+      },
+      "topics": [
+        "inspection_reports",
+        "ncr",
+        "repair_tracking",
+        "dossiers",
+        "document_control"
+      ]
+    },
+    {
+      "id": "qualifications",
+      "label": {
+        "en": "Personnel and Qualifications",
+        "fr": "Personnel et qualifications",
+        "ar": "الأفراد والتأهيلات"
+      },
+      "topics": [
+        "ndt_personnel",
+        "welder_qualifications",
+        "certificates",
+        "expiry_tracking"
+      ]
+    },
+    {
+      "id": "hse",
+      "label": {
+        "en": "HSE and Work Controls",
+        "fr": "HSE et sécurité",
+        "ar": "الصحة والسلامة المهنية"
+      },
+      "topics": [
+        "radiation_protection",
+        "permit_to_work",
+        "confined_space",
+        "chemical_handling",
+        "ppe"
+      ]
+    }
+  ],
+  "source_families": [
+    "official_standards_catalogues",
+    "regulator_guidance",
+    "manufacturer_manuals",
+    "approved_project_procedures",
+    "user_owned_documents",
+    "reviewed_original_explanations"
+  ],
+  "publishing_rule": "No technical record becomes published until its source, edition, scope and review status are recorded."
+}

@@ -1,0 +1,95 @@
+const { chromium } = require('playwright');
+const { spawn } = require('node:child_process');
+const assert = require('node:assert/strict');
+
+(async () => {
+  const server = spawn('python3', ['-m', 'http.server', '4173', '--bind', '127.0.0.1'], { stdio: 'ignore' });
+  let browser;
+  try {
+    await new Promise((resolve, reject) => {
+      const started = Date.now();
+      const poll = async () => {
+        try { await fetch('http://127.0.0.1:4173'); resolve(); }
+        catch (e) { if (Date.now() - started > 10000) reject(e); else setTimeout(poll, 200); }
+      };
+      poll();
+    });
+    browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage();
+    const errors = [];
+    const dialogs = [];
+    page.on('dialog', async d => { dialogs.push(d.message()); await d.accept(); });
+    page.on('pageerror', e => errors.push(e.message));
+    await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
+    await page.locator('#page-home').waitFor({ state: 'visible' });
+
+    // Core records: create a weld and verify dashboard count.
+    await page.locator('button[data-page="welds"]').click();
+    await page.locator('#weldForm [name="id"]').fill('WELD-SMOKE-01');
+    await page.locator('#weldForm [name="line"]').fill('8-P-1201');
+    await page.locator('#weldForm button.btn.primary').click();
+    await page.waitForTimeout(100);
+    assert.equal(await page.locator('#sWeld').innerText(), '1');
+
+    // Knowledge catalogue search.
+    await page.locator('button[data-page="knowledge"]').click();
+    await page.locator('#knQuery').fill('VT');
+    await page.waitForFunction(() => document.querySelector('#knResults')?.innerText.length > 0);
+    assert.ok((await page.locator('#knResults').innerText()).length > 0);
+
+    // API/ASME index.
+    await page.locator('button[data-page="standards"]').click();
+    await page.locator('#stdQuery').fill('API-570');
+    await page.waitForFunction(() => document.querySelector('#stdCards')?.innerText.includes('API-570'));
+    assert.ok((await page.locator('#stdCards').innerText()).includes('API-570'));
+
+    // Equipment register.
+    await page.locator('button[data-page="equipment"]').click();
+    await page.locator('#ndtEqForm [name="id"]').fill('SMOKE-UT-01');
+    await page.locator('#ndtEqForm [name="serial"]').fill('SERIAL-01');
+    await page.locator('#ndtEqForm button.btn.primary').click();
+    await page.waitForFunction(() => document.querySelector('#ndtEqRows')?.innerText.includes('SMOKE-UT-01'));
+
+    // Technical calculation module.
+    await page.locator('button[data-page="techtools"]').click();
+    for (const [name, value] of Object.entries({ t0: '10', t1: '8', tmin: '5', years: '2' })) {
+      await page.locator('#ndtCorrosion [name="' + name + '"]').fill(value);
+    }
+    await page.locator('#ndtCorrosion button.btn.primary').click();
+    assert.ok((await page.locator('#ndtCalcResult').innerText()).includes('1.000'));
+
+    // Local document vault: upload, index, search, delete.
+    await page.locator('button[data-page="vault"]').click();
+    await page.locator('#vaultForm [name="line"]').fill('8-P-1201');
+    await page.locator('#vaultForm [name="iso"]').fill('ISO-SMOKE-01');
+    await page.locator('#vaultForm input[type=file]').setInputFiles({
+      name: 'smoke-test.pdf', mimeType: 'application/pdf',
+      buffer: Buffer.from('%PDF-1.4\n% smoke test\n%%EOF')
+    });
+    await page.locator('#vaultForm button.btn.primary').click();
+    await page.waitForFunction(() => document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
+    await page.locator('#vaultSearch').fill('ISO-SMOKE-01');
+    assert.ok((await page.locator('#vaultRows').innerText()).includes('smoke-test.pdf'));
+    await page.locator('#vaultRows [data-vault-del]').click();
+    await page.waitForFunction(() => !document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
+
+    // Arabic UI direction and language event.
+    await page.locator('#langBtn').click();
+    await page.locator('#langBtn').click();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'ar');
+    assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
+
+    // Verify that the installed service worker serves the app after network loss.
+    await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller, { timeout: 15000 });
+    await page.context().setOffline(true);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#page-home').waitFor({ state: 'visible' });
+    assert.ok((await page.locator('h1').innerText()).includes('NDT VISION DZ'));
+
+    assert.deepEqual(errors, [], 'Browser runtime errors: ' + errors.join(' | '));
+    console.log('BROWSER SMOKE TESTS PASSED');
+  } finally {
+    if (browser) await browser.close();
+    server.kill();
+  }
+})().catch(e => { console.error(e); process.exit(1); });

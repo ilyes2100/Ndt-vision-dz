@@ -79,7 +79,8 @@ function applyLanguage(lang){
  while(walker.nextNode()){const n=walker.currentNode;if(!originalText.has(n))originalText.set(n,n.nodeValue);const base=originalText.get(n).trim();if(dict[base])n.nodeValue=n.nodeValue.replace(base,dict[base]);else if(lang==='fr')n.nodeValue=originalText.get(n);}
  document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el=>{if(!el.dataset.frPlaceholder)el.dataset.frPlaceholder=el.placeholder;el.placeholder=lang==='fr'?el.dataset.frPlaceholder:(dict[el.dataset.frPlaceholder]||el.dataset.frPlaceholder)});
  document.getElementById('langBtn').textContent=lang.toUpperCase()+' ▾';
+ window.dispatchEvent(new CustomEvent('ndt-language-changed',{detail:lang}));
 }
 document.getElementById('langBtn').onclick=()=>{const next={fr:'en',en:'ar',ar:'fr'}[currentLang];applyLanguage(next);};
 render();applyLanguage(currentLang);if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script><script src="./cnd-tools.js"></script><script src="./auth.js"></script></body></html>
+</script><script src="./knowledge-engine.js"></script><script src="./cnd-tools.js"></script><script src="./standards-library.js"></script><script src="./document-vault.js"></script><script src="./auth.js"></script></body></html>
