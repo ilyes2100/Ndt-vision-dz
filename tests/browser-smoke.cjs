@@ -78,6 +78,10 @@ const assert = require('node:assert/strict');
     await page.locator('#ndtEqForm [name="serial"]').fill('SERIAL-01');
     await page.locator('#ndtEqForm button.btn.primary').click();
     await page.waitForFunction(() => document.querySelector('#ndtEqRows')?.innerText.includes('SMOKE-UT-01'));
+    await page.reload({ waitUntil: 'networkidle' });
+    await openNav('equipment');
+    await page.waitForFunction(() => document.querySelector('#ndtEqRows')?.innerText.includes('SMOKE-UT-01'));
+    assert.ok((await page.locator('#ndtEqRows').innerText()).includes('SMOKE-UT-01'));
 
     // Technical calculation module.
     await openNav('techtools');
@@ -97,8 +101,20 @@ const assert = require('node:assert/strict');
     });
     await page.locator('#vaultForm button.btn.primary').click();
     await page.waitForFunction(() => document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
+    await page.reload({ waitUntil: 'networkidle' });
+    await openNav('vault');
+    await page.waitForFunction(() => document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
+    const vaultDownload = page.waitForEvent('download');
+    await page.locator('#vaultExport').click();
+    const vaultBackup = await vaultDownload;
+    const backupPath = await vaultBackup.path();
+    assert.ok(backupPath);
     await page.locator('#vaultSearch').fill('ISO-SMOKE-01');
     assert.ok((await page.locator('#vaultRows').innerText()).includes('smoke-test.pdf'));
+    await page.locator('#vaultRows [data-vault-del]').click();
+    await page.waitForFunction(() => !document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
+    await page.locator('#vaultImportFile').setInputFiles(backupPath);
+    await page.waitForFunction(() => document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
     await page.locator('#vaultRows [data-vault-del]').click();
     await page.waitForFunction(() => !document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
 
