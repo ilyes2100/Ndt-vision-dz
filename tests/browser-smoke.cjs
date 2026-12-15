@@ -22,9 +22,14 @@ const assert = require('node:assert/strict');
     page.on('pageerror', e => errors.push(e.message));
     await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
     await page.locator('#page-home').waitFor({ state: 'visible' });
+    await page.locator('.service-card').count().then(n => assert.equal(n, 6));
+    for (const service of ['control','production','pid','iso','reports','standards']) {
+      await page.locator('[data-service="' + service + '"]').waitFor({ state: 'visible' });
+    }
+    const openNav = async (name) => page.locator('#nav [data-page="' + name + '"]').evaluate(el => el.click());
 
     // Core records: create a weld and verify dashboard count.
-    await page.locator('button[data-page="welds"]').click();
+    await openNav('welds');
     await page.locator('#weldForm [name="id"]').fill('WELD-SMOKE-01');
     await page.locator('#weldForm [name="line"]').fill('8-P-1201');
     await page.locator('#weldForm button.btn.primary').click();
@@ -32,26 +37,26 @@ const assert = require('node:assert/strict');
     assert.equal(await page.locator('#sWeld').innerText(), '1');
 
     // Knowledge catalogue search.
-    await page.locator('button[data-page="knowledge"]').click();
+    await openNav('knowledge');
     await page.locator('#knQuery').fill('VT');
     await page.waitForFunction(() => document.querySelector('#knResults')?.innerText.length > 0);
     assert.ok((await page.locator('#knResults').innerText()).length > 0);
 
     // API/ASME index.
-    await page.locator('button[data-page="standards"]').click();
+    await openNav('standards');
     await page.locator('#stdQuery').fill('API-570');
     await page.waitForFunction(() => document.querySelector('#stdCards')?.innerText.includes('API-570'));
     assert.ok((await page.locator('#stdCards').innerText()).includes('API-570'));
 
     // Equipment register.
-    await page.locator('button[data-page="equipment"]').click();
+    await openNav('equipment');
     await page.locator('#ndtEqForm [name="id"]').fill('SMOKE-UT-01');
     await page.locator('#ndtEqForm [name="serial"]').fill('SERIAL-01');
     await page.locator('#ndtEqForm button.btn.primary').click();
     await page.waitForFunction(() => document.querySelector('#ndtEqRows')?.innerText.includes('SMOKE-UT-01'));
 
     // Technical calculation module.
-    await page.locator('button[data-page="techtools"]').click();
+    await openNav('techtools');
     for (const [name, value] of Object.entries({ t0: '10', t1: '8', tmin: '5', years: '2' })) {
       await page.locator('#ndtCorrosion [name="' + name + '"]').fill(value);
     }
@@ -59,7 +64,7 @@ const assert = require('node:assert/strict');
     assert.ok((await page.locator('#ndtCalcResult').innerText()).includes('1.000'));
 
     // Local document vault: upload, index, search, delete.
-    await page.locator('button[data-page="vault"]').click();
+    await openNav('vault');
     await page.locator('#vaultForm [name="line"]').fill('8-P-1201');
     await page.locator('#vaultForm [name="iso"]').fill('ISO-SMOKE-01');
     await page.locator('#vaultForm input[type=file]').setInputFiles({
