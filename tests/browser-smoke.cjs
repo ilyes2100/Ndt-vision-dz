@@ -50,6 +50,15 @@ const assert = require('node:assert/strict');
       throw new Error('Weld save failed. Browser state: ' + JSON.stringify(state) + '; browser errors: ' + JSON.stringify(errors) + '; original: ' + e.message);
     }
     assert.ok((await page.locator('#weldRows').innerText()).includes('WELD-SMOKE-01'));
+    // A full application reload must preserve the saved weld record.
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForFunction(() => {
+      try { return (JSON.parse(localStorage.getItem('ndtvisiondz_v1') || '{}').welds || []).some(x => x.id === 'WELD-SMOKE-01'); }
+      catch { return false; }
+    });
+    await openNav('welds');
+    await page.waitForFunction(() => document.querySelector('#weldRows')?.innerText.includes('WELD-SMOKE-01'));
+    assert.ok((await page.locator('#weldRows').innerText()).includes('WELD-SMOKE-01'));
 
     // Knowledge catalogue search.
     await openNav('knowledge');
