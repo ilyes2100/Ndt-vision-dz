@@ -67,9 +67,7 @@ const assert = require('node:assert/strict');
       buffer: Buffer.from('%PDF-1.4\n% smoke test\n%%EOF')
     });
     await page.locator('#vaultForm button.btn.primary').click();
-    await page.waitForTimeout(500);
-    console.log('VAULT_DIAGNOSTIC', JSON.stringify({ dialogs, errors, rows: await page.locator('#vaultRows').innerText() }));
-    await page.waitForFunction(() => document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'), { timeout: 5000 });
+    await page.waitForFunction(() => document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
     await page.locator('#vaultSearch').fill('ISO-SMOKE-01');
     assert.ok((await page.locator('#vaultRows').innerText()).includes('smoke-test.pdf'));
     await page.locator('#vaultRows [data-del]').click();
