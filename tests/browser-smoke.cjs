@@ -37,7 +37,7 @@ const assert = require('node:assert/strict');
 
     // API/ASME index.
     await page.locator('button[data-page="standards"]').click();
-    await page.locator('#stdQuery').fill('API 570');
+    await page.locator('#stdQuery').fill('API-570');
     await page.waitForFunction(() => document.querySelector('#stdCards')?.innerText.includes('API-570'));
     assert.ok((await page.locator('#stdCards').innerText()).includes('API-570'));
 
