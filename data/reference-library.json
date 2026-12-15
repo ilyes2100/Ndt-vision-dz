@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0.0",
+  "project": "NDT VISION DZ",
+  "policy": {
+    "ai": false,
+    "offline_first": true,
+    "languages": [
+      "ar",
+      "en",
+      "fr"
+    ],
+    "copyright": "metadata_only_unless_redistribution_rights_confirmed",
+    "verify_edition_currency": true
+  },
+  "references": [
+    {
+      "id": "REF-API-574",
+      "publisher": "American Petroleum Institute",
+      "designation": "API Recommended Practice 574",
+      "title": "Inspection Practices for Piping System Components",
+      "edition": "4th Edition",
+      "publication_date": "2016-11",
+      "filename": null,
+      "received": true,
+      "edition_currency": "not_verified",
+      "topics": [
+        "piping",
+        "inspection",
+        "components"
+      ]
+    },
+    {
+      "id": "REF-API-577",
+      "publisher": "American Petroleum Institute",
+      "designation": "API Recommended Practice 577",
+      "title": "Welding Processes, Inspection, and Metallurgy",
+      "edition": "2nd Edition",
+      "publication_date": "2013-12",
+      "filename": null,
+      "received": true,
+      "edition_currency": "not_verified",
+      "topics": [
+        "welding",
+        "inspection",
+        "metallurgy"
+      ]
+    },
+    {
+      "id": "REF-API-578",
+      "publisher": "American Petroleum Institute",
+      "designation": "API Recommended Practice 578",
+      "title": "Guidelines for a Material Verification Program (MVP) for New and Existing Assets",
+      "edition": "3rd Edition",
+      "publication_date": "2018-02",
+      "filename": null,
+      "received": true,
+      "edition_currency": "not_verified",
+      "topics": [
+        "materials",
+        "PMI",
+        "material verification"
+      ]
+    },
+    {
+      "id": "REF-API-570-ADD1",
+      "publisher": "American Petroleum Institute",
+      "designation": "API 570 Addendum 1",
+      "title": "Addendum 1 to API 570, Fourth Edition",
+      "edition": "Addendum 1",
+      "publication_date": "2017-05",
+      "filename": null,
+      "received": true,
+      "edition_currency": "base_document_not_registered",
+      "topics": [
+        "piping",
+        "addendum",
+        "inspection code"
+      ]
+    },
+    {
+      "id": "REF-ASME-V-2017",
+      "publisher": "ASME",
+      "designation": "ASME BPVC Section V",
+      "title": "Nondestructive Examination",
+      "edition": "2017 Edition",
+      "publication_date": "2017-07-01",
+      "filename": null,
+      "received": true,
+      "edition_currency": "not_verified",
+      "topics": [
+        "NDE",
+        "examination methods"
+      ]
+    },
+    {
+      "id": "REF-ASME-B16.5-2017",
+      "publisher": "ASME",
+      "designation": "ASME B16.5-2017",
+      "title": "Pipe Flanges and Flanged Fittings, NPS 1/2 Through NPS 24",
+      "edition": "2017 (filename metadata; verify title page)",
+      "publication_date": null,
+      "filename": "ASME B16.5-2017_pipe_flanges_and_flanged_fittings_nps_1_2_th.pdf",
+      "received": true,
+      "edition_currency": "not_verified",
+      "topics": [
+        "piping",
+        "flanges",
+        "fittings"
+      ]
+    },
+    {
+      "id": "REF-ASME-B31.3-2016",
+      "publisher": "ASME",
+      "designation": "ASME B31.3-2016",
+      "title": "Process Piping",
+      "edition": "2016 (filename metadata; verify title page)",
+      "publication_date": null,
+      "filename": "ASME B31.3-2016 - Process Piping.pdf",
+      "received": true,
+      "edition_currency": "not_verified",
+      "topics": [
+        "piping",
+        "process piping"
+      ]
+    },
+    {
+      "id": "REF-ASME-IX-2017",
+      "publisher": "ASME",
+      "designation": "ASME BPVC Section IX",
+      "title": "Welding, Brazing, and Fusing Qualifications",
+      "edition": "2017 (filename metadata; verify title page)",
+      "publication_date": null,
+      "filename": "ASME BPVC 2017 Section IX.pdf",
+      "received": true,
+      "edition_currency": "not_verified",
+      "topics": [
+        "welding",
+        "procedure qualification",
+        "personnel qualification"
+      ]
+    }
+  ],
+  "record_requirements": [
+    "source_id",
+    "source_clause",
+    "source_page",
+    "title",
+    "summary",
+    "language",
+    "review_status",
+    "reviewed_by",
+    "reviewed_at"
+  ]
+}
