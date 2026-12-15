@@ -56,7 +56,7 @@ const fs = require('node:fs');
     await page.locator('#ndtHomeBack').click();
     await page.locator('[data-service="pid"]').click();
     assert.equal(await page.locator('#page-vault').isVisible(), true);
-    assert.equal(await page.locator('#page-vault [name="type"]').evaluate(el => el.selectedIndex), 2);
+    await page.waitForFunction(() => document.querySelector('#page-vault [name="type"]')?.selectedIndex === 2);
     await page.locator('#ndtHomeBack').click();
     await page.locator('[data-service="iso"]').click();
     assert.equal(await page.locator('#page-vault [name="type"]').selectedIndex(), 1);
