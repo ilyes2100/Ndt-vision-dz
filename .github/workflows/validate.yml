@@ -13,17 +13,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Check JavaScript syntax
-        run: |
-          set -e
-          for file in ./*.js; do
-            echo "Checking $file"
-            node --check "$file"
-          done
-      - name: Validate JSON and web manifest
+      - name: Check auth.js
+        run: node --check auth.js
+      - name: Check cnd-tools.js
+        run: node --check cnd-tools.js
+      - name: Check document-vault.js
+        run: node --check document-vault.js
+      - name: Check knowledge-engine.js
+        run: node --check knowledge-engine.js
+      - name: Check standards-library.js
+        run: node --check standards-library.js
+      - name: Check sw.js
+        run: node --check sw.js
+      - name: Check JSON and web manifest
         run: |
           node -e "const fs=require('fs'); for (const f of ['data/knowledge-catalog.json','data/api-asme-index.json','manifest.webmanifest']) { JSON.parse(fs.readFileSync(f,'utf8')); console.log('Valid JSON:',f); }"
-      - name: Verify offline cache assets exist
+      - name: Verify offline cache assets
         run: |
           node <<'NODE'
           const fs = require('fs');
