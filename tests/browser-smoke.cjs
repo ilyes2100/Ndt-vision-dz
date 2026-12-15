@@ -59,7 +59,7 @@ const fs = require('node:fs');
     await page.waitForFunction(() => document.querySelector('#page-vault [name="type"]')?.selectedIndex === 2);
     await page.locator('#ndtHomeBack').click();
     await page.locator('[data-service="iso"]').click();
-    assert.equal(await page.locator('#page-vault [name="type"]').selectedIndex(), 1);
+    await page.waitForFunction(() => document.querySelector('#page-vault [name="type"]')?.selectedIndex === 1);
     await page.locator('#ndtHomeBack').click();
     await page.locator('[data-service="reports"]').click();
     assert.equal(await page.locator('#page-reports').isVisible(), true);
