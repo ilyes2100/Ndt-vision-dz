@@ -24,7 +24,9 @@ const fs = require('node:fs');
     page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
     await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
     await page.locator('#page-home').waitFor({ state: 'visible' });
-    await page.locator('.service-card').count().then(n => assert.equal(n, 6));
+    await page.locator('#page-home .service-card').count().then(n => assert.equal(n, 10));
+    await page.locator('.service-grid:not(.support-grid) .service-card').count().then(n => assert.equal(n, 6));
+    await page.locator('.support-card').count().then(n => assert.equal(n, 4));
     for (const service of ['control','production','pid','iso','reports','standards']) {
       await page.locator('[data-service="' + service + '"]').waitFor({ state: 'visible' });
     }
@@ -67,6 +69,14 @@ const fs = require('node:fs');
     await page.locator('[data-service="standards"]').click();
     assert.equal(await page.locator('#page-standards').isVisible(), true);
     await page.locator('#ndtHomeBack').click();
+
+    // Supporting modules remain reachable from the six-service dashboard.
+    for (const [key, pageId] of [['knowledge','knowledge'],['equipment','equipment'],['techtools','techtools'],['assistant','assistant']]) {
+      await page.locator('[data-shortcut="' + key + '"]').click();
+      await page.locator('#page-' + pageId).waitFor({ state: 'visible' });
+      await page.locator('#ndtHomeBack').click();
+      await page.locator('#page-home').waitFor({ state: 'visible' });
+    }
 
     // Core records: create a weld and verify dashboard count.
     await openNav('welds');
@@ -140,6 +150,10 @@ const fs = require('node:fs');
     });
     await page.locator('#vaultForm button.btn.primary').click();
     await page.waitForFunction(() => document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
+    await page.locator('#ndtHomeBack').click();
+    await page.waitForFunction(() => document.querySelector('#sDoc')?.textContent === '1', { timeout: 5000 });
+    assert.equal(await page.locator('#sDoc').innerText(), '1');
+    await openNav('vault');
     await page.reload({ waitUntil: 'networkidle' });
     await openNav('vault');
     await page.waitForFunction(() => document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
