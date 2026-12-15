@@ -40,3 +40,10 @@ jobs:
           if (missing.length) throw new Error('Missing offline assets: ' + missing.join(', '));
           console.log('Offline cache assets verified:', assets.length);
           NODE
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Run browser smoke tests
+        run: node tests/browser-smoke.cjs
