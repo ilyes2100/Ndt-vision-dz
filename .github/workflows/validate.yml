@@ -36,7 +36,7 @@ jobs:
           const match = sw.match(/const ASSETS\s*=\s*\[([\s\S]*?)\]/);
           if (!match) throw new Error('ASSETS list not found in sw.js');
           const assets = [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map(x => x[1]);
-          const missing = assets.filter(x => !fs.existsSync(x.replace(/^\.\//, '')));
+          const missing = assets.filter(x => !fs.existsSync(x.replace(/^\.\//, '') || '.'));
           if (missing.length) throw new Error('Missing offline assets: ' + missing.join(', '));
           console.log('Offline cache assets verified:', assets.length);
           NODE
