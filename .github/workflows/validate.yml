@@ -1,0 +1,37 @@
+name: Validate NDT VISION DZ
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: |
+          set -e
+          for file in ./*.js; do
+            echo "Checking $file"
+            node --check "$file"
+          done
+      - name: Validate JSON and web manifest
+        run: |
+          node -e "const fs=require('fs'); for (const f of ['data/knowledge-catalog.json','data/api-asme-index.json','manifest.webmanifest']) { JSON.parse(fs.readFileSync(f,'utf8')); console.log('Valid JSON:',f); }"
+      - name: Verify offline cache assets exist
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const sw = fs.readFileSync('sw.js', 'utf8');
+          const match = sw.match(/const ASSETS\s*=\s*\[([\s\S]*?)\]/);
+          if (!match) throw new Error('ASSETS list not found in sw.js');
+          const assets = [...match[1].matchAll(/['"]([^'"]+)['"]/g)].map(x => x[1]);
+          const missing = assets.filter(x => !fs.existsSync(x.replace(/^\.\//, '')));
+          if (missing.length) throw new Error('Missing offline assets: ' + missing.join(', '));
+          console.log('Offline cache assets verified:', assets.length);
+          NODE
