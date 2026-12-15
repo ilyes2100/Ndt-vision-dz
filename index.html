@@ -83,4 +83,4 @@ function applyLanguage(lang){
 }
 document.getElementById('langBtn').onclick=()=>{const next={fr:'en',en:'ar',ar:'fr'}[currentLang];applyLanguage(next);};
 render();applyLanguage(currentLang);if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script><script src="./knowledge-engine.js"></script><script src="./cnd-tools.js"></script><script src="./auth.js"></script></body></html>
+</script><script src="./knowledge-engine.js"></script><script src="./cnd-tools.js"></script><script src="./standards-library.js"></script><script src="./auth.js"></script></body></html>
