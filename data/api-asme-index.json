@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "title": "API and ASME working standards index",
+  "ai": false,
+  "languages": ["ar", "en", "fr"],
+  "rule": "This is a navigation index, not a substitute for the licensed standard. No clause number, acceptance criterion, or technical requirement may be published unless checked against the exact edition and page.",
+  "families": [
+    {
+      "id": "api",
+      "name": "API",
+      "standards": [
+        {"id":"API-570","title":"Piping Inspection Code","role":"In-service inspection, rating, repair and alteration of piping systems","status":"edition_to_verify","related":["API-574","API-571"]},
+        {"id":"API-571","title":"Damage Mechanisms Affecting Fixed Equipment in the Refining Industry","role":"Damage mechanism reference","status":"edition_to_verify","related":["API-570","API-574"]},
+        {"id":"API-574","title":"Inspection Practices for Piping System Components","role":"Inspection practices for piping components","status":"registered_copy_2016","reference_id":"REF-API-574","related":["API-570","ASME-B31.3"]},
+        {"id":"API-577","title":"Welding Processes, Inspection, and Metallurgy","role":"Welding and inspection reference","status":"registered_copy_2013","reference_id":"REF-API-577","related":["ASME-IX","ASME-V"]},
+        {"id":"API-578","title":"Material Verification Program","role":"Material verification and PMI program reference","status":"registered_copy_2018","reference_id":"REF-API-578","related":["ASME-B31.3"]},
+        {"id":"API-653","title":"Tank Inspection, Repair, Alteration, and Reconstruction","role":"Storage tank inspection reference","status":"edition_to_verify"}
+      ]
+    },
+    {
+      "id": "asme",
+      "name": "ASME",
+      "standards": [
+        {"id":"ASME-V","title":"BPVC Section V — Nondestructive Examination","role":"NDE method requirements and examination rules","status":"registered_copy_2017","reference_id":"REF-ASME-V-2017","related":["API-577","ASME-IX"]},
+        {"id":"ASME-IX","title":"BPVC Section IX — Welding, Brazing, and Fusing Qualifications","role":"Procedure and personnel qualification","status":"registered_copy_2017","reference_id":"REF-ASME-IX-2017","related":["API-577","ASME-B31.3"]},
+        {"id":"ASME-B31.3","title":"Process Piping","role":"Process piping design, fabrication, examination, inspection and testing code","status":"registered_copy_2016","reference_id":"REF-ASME-B31.3-2016","related":["API-570","API-574","ASME-V"]},
+        {"id":"ASME-B16.5","title":"Pipe Flanges and Flanged Fittings","role":"Flange and flanged fitting dimensional and rating reference","status":"registered_copy_2017","reference_id":"REF-ASME-B16.5-2017","related":["ASME-B31.3"]}
+      ]
+    }
+  ],
+  "workflow": [
+    "Select the governing code and exact edition from the project specification.",
+    "Open the registered reference or the organization's licensed document repository.",
+    "Record exact paragraph, table/figure, page and any addenda/errata used.",
+    "Have a qualified reviewer verify the extracted technical note.",
+    "Only then publish the note to the searchable offline catalogue."
+  ],
+  "statuses": {
+    "registered_copy_YYYY": "A user-supplied copy is registered; title page, addenda and current applicability still require verification.",
+    "edition_to_verify": "Edition and applicability have not been verified.",
+    "reviewed": "Exact source location and technical content independently reviewed."
+  }
+}
