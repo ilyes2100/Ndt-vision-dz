@@ -17,6 +17,8 @@ const assert = require('node:assert/strict');
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage();
     const errors = [];
+    const dialogs = [];
+    page.on('dialog', async d => { dialogs.push(d.message()); await d.accept(); });
     page.on('pageerror', e => errors.push(e.message));
     await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
     await page.locator('#page-home').waitFor({ state: 'visible' });
@@ -68,7 +70,6 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(() => document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
     await page.locator('#vaultSearch').fill('ISO-SMOKE-01');
     assert.ok((await page.locator('#vaultRows').innerText()).includes('smoke-test.pdf'));
-    page.once('dialog', d => d.accept());
     await page.locator('#vaultRows [data-del]').click();
     await page.waitForFunction(() => !document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
 
