@@ -106,14 +106,14 @@ const assert = require('node:assert/strict');
     await page.locator('#langSelect').selectOption('en');
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
     assert.equal(await page.locator('html').getAttribute('dir'), 'ltr');
-    assert.ok((await page.locator('#nav [data-page="home"]').innerText()).includes('Dashboard'));
+    assert.ok((await page.locator('#page-home').innerText()).includes('Main services'));
     await page.locator('#langSelect').selectOption('ar');
     assert.equal(await page.locator('html').getAttribute('lang'), 'ar');
     assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
-    assert.ok((await page.locator('#nav [data-page="home"]').innerText()).includes('لوحة التحكم'));
+    assert.ok((await page.locator('#page-home').innerText()).includes('الخدمات الرئيسية'));
     await page.locator('#langSelect').selectOption('fr');
     assert.equal(await page.locator('html').getAttribute('lang'), 'fr');
-    assert.ok((await page.locator('#nav [data-page="home"]').innerText()).includes('Tableau de bord'));
+    assert.ok((await page.locator('#page-home').innerText()).includes('Services principaux'));
 
     // Verify that the installed service worker serves the app after network loss.
     await page.waitForFunction(() => !!navigator.serviceWorker && !!navigator.serviceWorker.controller, { timeout: 15000 });
