@@ -20,6 +20,7 @@ const assert = require('node:assert/strict');
     const dialogs = [];
     page.on('dialog', async d => { dialogs.push(d.message()); await d.accept(); });
     page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
     await page.goto('http://127.0.0.1:4173', { waitUntil: 'networkidle' });
     await page.locator('#page-home').waitFor({ state: 'visible' });
     await page.locator('.service-card').count().then(n => assert.equal(n, 6));
@@ -33,7 +34,21 @@ const assert = require('node:assert/strict');
     await page.locator('#weldForm [name="id"]').fill('WELD-SMOKE-01');
     await page.locator('#weldForm [name="line"]').fill('8-P-1201');
     await page.locator('#weldForm button.btn.primary').click();
-    await page.waitForFunction(() => { try { return (JSON.parse(localStorage.getItem('ndtvisiondz_v1') || '{}').welds || []).some(x => x.id === 'WELD-SMOKE-01'); } catch { return false; } });
+    try {
+      await page.waitForFunction(() => {
+        try { return (JSON.parse(localStorage.getItem('ndtvisiondz_v1') || '{}').welds || []).some(x => x.id === 'WELD-SMOKE-01'); }
+        catch { return false; }
+      }, { timeout: 5000 });
+    } catch (e) {
+      const state = await page.evaluate(() => ({
+        storage: localStorage.getItem('ndtvisiondz_v1'),
+        form: !!document.querySelector('#weldForm'),
+        valid: document.querySelector('#weldForm')?.checkValidity(),
+        visible: !!document.querySelector('#page-welds') && !document.querySelector('#page-welds').classList.contains('hidden'),
+        buttonText: document.querySelector('#weldForm button.btn.primary')?.innerText
+      }));
+      throw new Error('Weld save failed. Browser state: ' + JSON.stringify(state) + '; browser errors: ' + JSON.stringify(errors) + '; original: ' + e.message);
+    }
     assert.ok((await page.locator('#weldRows').innerText()).includes('WELD-SMOKE-01'));
 
     // Knowledge catalogue search.
