@@ -64,7 +64,7 @@ const assert = require('node:assert/strict');
       name: 'smoke-test.pdf', mimeType: 'application/pdf',
       buffer: Buffer.from('%PDF-1.4\n% smoke test\n%%EOF')
     });
-    await page.locator('#vaultForm button[type=submit]').click();
+    await page.locator('#vaultForm button.btn.primary').click();
     await page.waitForFunction(() => document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
     await page.locator('#vaultSearch').fill('ISO-SMOKE-01');
     assert.ok((await page.locator('#vaultRows').innerText()).includes('smoke-test.pdf'));
