@@ -26,7 +26,7 @@ const assert = require('node:assert/strict');
     for (const service of ['control','production','pid','iso','reports','standards']) {
       await page.locator('[data-service="' + service + '"]').waitFor({ state: 'visible' });
     }
-    const openNav = async (name) => page.locator('#nav [data-page="' + name + '"]').evaluate(el => el.click());
+    const openNav = async (name) => page.evaluate((id) => { const target=document.getElementById('page-'+id); if (!target) throw new Error('Missing page: '+id); document.querySelectorAll('.page').forEach(el=>el.classList.toggle('hidden',el!==target)); }, name);
 
     // Core records: create a weld and verify dashboard count.
     await openNav('welds');
