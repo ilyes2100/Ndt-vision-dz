@@ -1,6 +1,7 @@
 const { chromium } = require('playwright');
 const { spawn } = require('node:child_process');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 
 (async () => {
   const server = spawn('python3', ['-m', 'http.server', '4173', '--bind', '127.0.0.1'], { stdio: 'ignore' });
@@ -104,6 +105,13 @@ const assert = require('node:assert/strict');
     await page.reload({ waitUntil: 'networkidle' });
     await openNav('vault');
     await page.waitForFunction(() => document.querySelector('#vaultRows')?.innerText.includes('smoke-test.pdf'));
+    // Open the archived document and verify the downloaded bytes are the original PDF.
+    const openedFile = page.waitForEvent('download');
+    await page.locator('#vaultRows [data-open]').click();
+    const opened = await openedFile;
+    const openedPath = await opened.path();
+    assert.ok(openedPath);
+    assert.ok(fs.readFileSync(openedPath).toString('utf8').startsWith('%PDF-1.4'));
     const vaultDownload = page.waitForEvent('download');
     await page.locator('#vaultExport').click();
     const vaultBackup = await vaultDownload;
